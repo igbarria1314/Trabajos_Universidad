@@ -1,0 +1,84 @@
+package tareaprogra;
+import java.util.ArrayList;
+import java.util.Date;
+class Articulo {
+    private float peso;
+    private String nombre;
+    private String descripcion;
+    private float precio;
+    
+    public Articulo(float kg, String alias, String que, float caro){
+        peso = kg;
+        nombre = alias;
+        descripcion = que;
+        precio = caro;
+    }
+    public float getPrecio(){
+        return precio;
+    }
+    public float getPeso(){
+        return peso;
+    }        
+}
+class DetalleOrden {
+    private int cantidad;
+    private Articulo Objeto;
+    public DetalleOrden(Articulo cosa, int valor){
+        cantidad = valor;
+        Objeto = cosa;
+    }
+
+    public float CalcPrecio(){
+
+        return Objeto.getPrecio()*cantidad;
+    }
+    public float Iva(){
+        float iva;
+        iva=(float) (CalcPrecio()*0.19);
+        return iva;
+    }
+    public float CalcPrecioSinIVA(){
+        return CalcPrecio()-Iva();
+    }
+    public float CalcPeso(){
+        
+        return Objeto.getPeso() * cantidad;
+    }
+    
+
+}
+class OrdenCompra{
+    
+    private Date fecha;
+    private String estado;
+    private ArrayList<DetalleOrden> Lista;
+    private int cantidad;
+
+    
+    public OrdenCompra(){
+        Lista = new ArrayList();
+        cantidad = 0;
+    }
+    
+    public void newOrden(Articulo nuevo, int cantidad){
+        Lista.add(new DetalleOrden(nuevo, cantidad));
+        cantidad++;
+    }
+    
+    public float CalcPrecio(){
+        float total = 0;
+        for (int i = 0; i < cantidad; i++) {
+            total = total +Lista.get(i).CalcPrecio();
+        }
+        return total;
+    }
+    
+    public float Iva(){
+        float iva = CalcPrecio()*0.19f;
+        return iva;
+    }
+    
+    public float CalcPrecioSinIVA(){
+        return CalcPrecio()-Iva();
+    }
+}

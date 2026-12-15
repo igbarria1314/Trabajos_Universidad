@@ -1,0 +1,40 @@
+version: 2
+
+updates:
+  # Dependencias de npm
+  - package-ecosystem: "npm"
+    directory: "/"
+    target-branch: "premain"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "America/Santiago"
+    open-pull-requests-limit: 5
+    # Hasta la entrega final (10-12) solo parches y versiones menores; las alertas de seguridad siguen activas.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    # Un solo PR semanal con todos los parches y versiones menores.
+    groups:
+      menores-y-parches:
+        update-types: ["minor", "patch"]
+
+  # Actualizaciones de GitHub Actions
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    target-branch: "premain"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:15"
+      timezone: "America/Santiago"
+    open-pull-requests-limit: 5
+    # Hasta la entrega final (10-12) solo parches y versiones menores; las alertas de seguridad siguen activas.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    # Un solo PR semanal con todos los parches y versiones menores.
+    groups:
+      menores-y-parches:
+        update-types: ["minor", "patch"]
