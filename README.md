@@ -42,8 +42,8 @@ Cada carpeta corresponde a un proyecto o tarea. Si necesita instrucciones especi
 
 ## Autor
 
-**[Tu nombre]**
-[LinkedIn](https://www.linkedin.com/in/tu-perfil) · [Correo](mailto:tu@correo.com)
+**Ignacio Barría**
+[LinkedIn](https://www.linkedin.com/in/ignacio-barr%C3%ADa-concha-4721aa335/) · [Correo](ibarriaconcha@gmail.com)
 
 ## Licencia
 
